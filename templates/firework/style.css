@@ -1,0 +1,56 @@
+:root {
+  color-scheme: dark;
+  --sky-top: #05020d; --sky-bottom: #2a0f2e; --text: #ffe4ec; --glow: #ff4d79;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --sky-top: #05020d; --sky-bottom: #2a0f2e; --text: #ffe4ec; }
+}
+:root[data-theme="dark"] { --sky-top: #05020d; --sky-bottom: #2a0f2e; --text: #ffe4ec; }
+
+html, body { height: 100%; margin: 0; overflow: hidden; }
+body {
+  background: linear-gradient(to bottom, var(--sky-top) 0%, #160a26 55%, var(--sky-bottom) 100%);
+  user-select: none; -webkit-user-select: none; pointer-events: none; cursor: none; touch-action: none;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#stars { animation: twinkle 5s ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: .5; } to { opacity: 1; } }
+
+/* ---- Letra tipo karaoke: aparece palabra por palabra y se desvanece por línea ---- */
+.lyric {
+  position: fixed; left: 0; right: 0; top: 64%; transform: translateY(-50%);
+  padding: 0 7vw; text-align: center; color: var(--text);
+  font-style: italic; font-weight: 300; line-height: 1.25; letter-spacing: .02em;
+  font-size: clamp(1.7rem, 5.6vw, 3.6rem);
+  text-shadow: 0 0 22px var(--glow), 0 0 56px rgba(255, 77, 121, .45);
+}
+.lyric span {
+  display: inline-block; opacity: 0; transform: translateY(.35em); filter: blur(8px);
+  transition: opacity .7s ease, transform .7s ease, filter .7s ease;
+}
+.lyric.on span {
+  opacity: 1; transform: none; filter: blur(0);
+  transition-delay: var(--d, 0s);
+}
+
+/* ---- Botón de inicio (los navegadores exigen un toque para reproducir audio) ---- */
+.start {
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  pointer-events: auto; cursor: pointer;
+  font: italic 300 clamp(1.3rem, 4vw, 2rem) "Cormorant Garamond", Georgia, serif;
+  color: var(--text); background: rgba(255, 77, 121, .14);
+  border: 1px solid rgba(255, 180, 200, .55); border-radius: 999px; padding: .7em 1.8em;
+  text-shadow: 0 0 14px var(--glow); box-shadow: 0 0 36px rgba(255, 77, 121, .35);
+  transition: opacity .8s ease, visibility .8s;
+}
+.start:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+.start.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  #stars { animation: none; }
+  .lyric span { transform: none; filter: none; }
+}

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fuegos artificiales románticos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<canvas id="glow" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<canvas id="land" aria-hidden="true"></canvas>
+
+<!-- Tu archivo de audio, en la misma carpeta -->
+<audio id="song" src="perfect.mp3" preload="auto"></audio>
+
+<div class="lyric" id="lyric" aria-live="polite"></div>
+<button class="start" id="start" type="button">Toca para comenzar</button>
+
+<script src="script.js"></script>
+</body>
+</html>

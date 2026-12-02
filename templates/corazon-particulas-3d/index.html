@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Para ti 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Work+Sans:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="app"></canvas>
+  <div id="vignette"></div>
+
+  <div id="intro">
+    <div class="line" id="introLine"></div>
+    <div class="hint" id="introHint"></div>
+  </div>
+
+  <div id="letter"></div>
+  <div id="action"></div>
+
+  <div id="dim"></div>
+  <div id="ending">
+    <button id="replay"></button>
+  </div>
+
+  <p class="tip">Arrastra para rotar · Rueda para zoom</p>
+
+  <!-- Aviso si la escena 3D no llega a cargar (red bloqueada, WebGL no disponible, etc.) -->
+  <script>
+    setTimeout(function () {
+      if (window.__TD_READY__) return;
+      var l = document.getElementById('introLine');
+      var h = document.getElementById('introHint');
+      if (l) l.textContent = 'No se pudo cargar la escena 3D';
+      if (h) h.textContent = 'Abre la consola del navegador (F12) para ver el error';
+    }, 12000);
+  </script>
+
+  <!-- Importmap para Three.js (dentro del body, justo antes del módulo) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <!-- Script principal como módulo -->
+  <script type="module" src="script.js"></script>
+</body>
+</html>

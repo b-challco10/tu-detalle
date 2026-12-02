@@ -1,0 +1,120 @@
+:root {
+  --bg-top: #05060f;
+  --bg-bottom: #11142b;
+  --ink: #e9ecff;
+  --muted: #8a90b8;
+  --line: rgba(255, 255, 255, 0.14);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  background: linear-gradient(var(--bg-top), var(--bg-bottom));
+}
+
+#tree {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+#tree.dragging { cursor: grabbing; }
+
+.panel {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(94vw, 760px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  background: rgba(10, 12, 30, 0.62);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.group { display: flex; align-items: center; gap: 10px; }
+.label { font-size: 13px; color: var(--muted); }
+
+.swatches, .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.swatch:hover { transform: scale(1.12); }
+.swatch.active { border-color: #fff; box-shadow: 0 0 12px rgba(255, 255, 255, 0.5); }
+
+.chip {
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.chip:hover { background: rgba(255, 255, 255, 0.08); }
+.chip.active { background: rgba(255, 255, 255, 0.18); border-color: #fff; }
+
+.sliders { gap: 18px; flex-wrap: wrap; }
+.sliders label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.sliders input[type="range"] { width: 90px; accent-color: #fff; }
+.check { cursor: pointer; }
+
+button:focus-visible, input:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .panel { gap: 10px 16px; padding: 10px 12px; }
+  .sliders input[type="range"] { width: 70px; }
+}
+
+/* ---------- Título / dedicatoria (plantilla) ---------- */
+.titulo {
+  position: fixed;
+  top: 1.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 520px;
+  text-align: center;
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1rem, 3.8vw, 1.35rem);
+  color: var(--ink);
+  line-height: 1.35;
+  z-index: 20;
+  pointer-events: none;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.85);
+  opacity: 0;
+  animation: fadeIn 2s ease 0.6s forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(-15px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
