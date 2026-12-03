@@ -1,15 +1,21 @@
 import "./globals.css";
 
 import type { Metadata } from "next";
-import { Geist, Playfair_Display } from "next/font/google";
+import { Geist, Playfair_Display, Press_Start_2P } from "next/font/google";
 
-const geist = Geist({
-  subsets: ["latin"],
-});
+import LedBanner from "@/components/LedBanner";
+
+const geist = Geist({ subsets: ["latin"] });
 
 export const playfair = Playfair_Display({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+});
+
+const pixel = Press_Start_2P({
+  weight: "400",
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-pixel",
 });
 
 export const metadata: Metadata = {
@@ -107,24 +113,25 @@ export default function RootLayout({
       "Plataforma web para personalizar cartas y detalles digitales interactivos.",
   };
 
-  return (
-    <html lang="es">
-      <head>
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3770775034295435"
-          crossOrigin="anonymous"
-        />
-      </head>
-      <body className={geist.className}>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(schema),
-          }}
-        />
-        {children}
-      </body>
-    </html>
-  );
+return (
+  <html lang="es">
+    <head>
+      <script
+        async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3770775034295435"
+        crossOrigin="anonymous"
+      />
+    </head>
+    <body className={`${geist.className} ${pixel.variable}`}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(schema),
+        }}
+      />
+      <LedBanner />
+      {children}
+    </body>
+  </html>
+);
 }

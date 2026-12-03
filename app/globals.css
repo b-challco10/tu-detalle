@@ -3,6 +3,7 @@
 :root {
   --background: #080810;
   --foreground: #ededed;
+  --banner-h: 0px; /* sin banner por defecto; LedBanner.tsx lo sube a 38px/32px */
 }
 
 @theme inline {
@@ -19,6 +20,7 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
+  padding-top: var(--banner-h); /* empuja el contenido bajo el banner */
 }
 
 /* ---------- Animaciones ---------- */
@@ -82,5 +84,121 @@ body {
     &:hover {
       transform: none;
     }
+  }
+}
+
+/* ---------- 04 Banner LED (matriz de puntos) ---------- */
+
+.led-banner {
+  --px: 4px; /* tamaño de cada LED */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #03060d;
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, #2563eb, #22d3ee, #10b981) 1;
+}
+
+/* El brillo va en el contenedor, porque la máscara anula el text-shadow */
+.led-screen {
+  width: 100%;
+  overflow: hidden;
+  filter: drop-shadow(0 0 2px rgba(34, 211, 238, 0.9))
+    drop-shadow(0 0 8px rgba(34, 211, 238, 0.45));
+}
+
+.led-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  height: calc(var(--px) * 8);
+  animation: led-scroll 40s linear infinite;
+
+  /* LEDs apagados: se ven como puntos tenues detrás del texto */
+  background: rgba(34, 211, 238, 0.13);
+
+  /* Convierte todo en una rejilla de puntos redondos */
+  -webkit-mask-image: radial-gradient(circle at center, #000 0 40%, transparent 46%);
+  mask-image: radial-gradient(circle at center, #000 0 40%, transparent 46%);
+  -webkit-mask-size: var(--px) var(--px);
+  mask-size: var(--px) var(--px);
+}
+
+.led-banner:hover .led-track {
+  animation-play-state: paused;
+}
+
+.led-group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.led-item {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-pixel), monospace;
+  font-size: calc(var(--px) * 8); /* 1 píxel de la fuente = 1 LED */
+  line-height: calc(var(--px) * 8);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #67e8f9;
+  padding-left: calc(var(--px) * 12);
+}
+
+/* Corazón pixelado (7x6 LEDs) */
+.led-heart {
+  position: relative;
+  display: block;
+  width: calc(var(--px) * 7);
+  height: calc(var(--px) * 6);
+  margin: 0 calc(var(--px) * 4);
+  color: #34d399;
+}
+.led-heart::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--px);
+  height: var(--px);
+  background: currentColor;
+  box-shadow:
+    calc(var(--px) * 1) 0 currentColor, calc(var(--px) * 2) 0 currentColor,
+    calc(var(--px) * 4) 0 currentColor, calc(var(--px) * 5) 0 currentColor,
+    0 calc(var(--px) * 1) currentColor, calc(var(--px) * 1) calc(var(--px) * 1) currentColor,
+    calc(var(--px) * 2) calc(var(--px) * 1) currentColor, calc(var(--px) * 3) calc(var(--px) * 1) currentColor,
+    calc(var(--px) * 4) calc(var(--px) * 1) currentColor, calc(var(--px) * 5) calc(var(--px) * 1) currentColor,
+    calc(var(--px) * 6) calc(var(--px) * 1) currentColor,
+    0 calc(var(--px) * 2) currentColor, calc(var(--px) * 1) calc(var(--px) * 2) currentColor,
+    calc(var(--px) * 2) calc(var(--px) * 2) currentColor, calc(var(--px) * 3) calc(var(--px) * 2) currentColor,
+    calc(var(--px) * 4) calc(var(--px) * 2) currentColor, calc(var(--px) * 5) calc(var(--px) * 2) currentColor,
+    calc(var(--px) * 6) calc(var(--px) * 2) currentColor,
+    calc(var(--px) * 1) calc(var(--px) * 3) currentColor, calc(var(--px) * 2) calc(var(--px) * 3) currentColor,
+    calc(var(--px) * 3) calc(var(--px) * 3) currentColor, calc(var(--px) * 4) calc(var(--px) * 3) currentColor,
+    calc(var(--px) * 5) calc(var(--px) * 3) currentColor,
+    calc(var(--px) * 2) calc(var(--px) * 4) currentColor, calc(var(--px) * 3) calc(var(--px) * 4) currentColor,
+    calc(var(--px) * 4) calc(var(--px) * 4) currentColor,
+    calc(var(--px) * 3) calc(var(--px) * 5) currentColor;
+}
+
+@keyframes led-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-25%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .led-track { animation: none; }
+}
+
+@media (max-width: 640px) {
+  .led-banner {
+    --px: 3px;
+    height: 36px;
   }
 }

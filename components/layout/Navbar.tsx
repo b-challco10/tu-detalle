@@ -80,7 +80,7 @@ export function Navbar() {
   return (
     <>
       {/* ================= DESKTOP ================= */}
-      <header className="pointer-events-none fixed inset-x-0 top-4 z-50 hidden justify-center px-6 md:flex">
+      <header className="pointer-events-none fixed inset-x-0 top-[calc(var(--banner-h)+1rem)] z-50 hidden justify-center px-6 md:flex">
         <nav
           className={`pointer-events-auto flex w-full max-w-5xl items-center justify-between rounded-full border border-white/10 py-2 pl-4 pr-2 backdrop-blur-xl transition-all duration-300 ${
             scrolled

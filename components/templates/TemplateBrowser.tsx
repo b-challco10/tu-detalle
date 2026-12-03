@@ -148,7 +148,7 @@ export function TemplateBrowser({ templates }: Props) {
   return (
     <div>
       {/* ================= Buscador y filtros ================= */}
-      <div className="sticky top-2 z-30 rounded-3xl border border-white/10 bg-[#080810]/75 p-3 backdrop-blur-xl md:top-[5.25rem]">
+      <div className="rounded-3xl border border-white/10 bg-[#080810]/75 p-3 backdrop-blur-xl">
         <div className="relative">
           <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
 
