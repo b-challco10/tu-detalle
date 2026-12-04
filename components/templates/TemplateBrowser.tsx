@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Search, SearchX, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Search, SearchX, X } from "lucide-react";
 
 import type { Template } from "@/lib/templates/types";
 import { TemplateGrid } from "./TemplateGrid";
@@ -22,6 +22,14 @@ const slugify = (value: string) =>
 
 const MAX_QUERY = 80;
 
+// Coincide con TemplateGrid: 1 col (<md), 2 cols (md), 3 cols (xl)
+function getPageSize() {
+  if (typeof window === "undefined") return 12;
+  if (window.innerWidth < 768) return 6;
+  if (window.innerWidth < 1280) return 8;
+  return 12;
+}
+
 interface Props {
   templates: Template[];
 }
@@ -29,7 +37,11 @@ interface Props {
 export function TemplateBrowser({ templates }: Props) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState(""); // "" = todas
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(12);
+
   const inputRef = useRef<HTMLInputElement>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
   const urlReady = useRef(false);
 
   /* ---------- categorías que existen, de la más usada a la menos ---------- */
@@ -45,12 +57,21 @@ export function TemplateBrowser({ templates }: Props) {
       .map(([name]) => name);
   }, [templates]);
 
-  /* ---------- leer ?q= y ?categoria= al abrir la página ---------- */
+  /* ---------- tamaño de página según la pantalla ---------- */
+  useEffect(() => {
+    const update = () => setPageSize(getPageSize());
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  /* ---------- leer ?q=, ?categoria= y ?pagina= al abrir la página ---------- */
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
 
     const q = (params.get("q") ?? "").slice(0, MAX_QUERY);
     const c = params.get("categoria") ?? "";
+    const p = parseInt(params.get("pagina") ?? "1", 10);
 
     if (q) setQuery(q);
 
@@ -58,26 +79,9 @@ export function TemplateBrowser({ templates }: Props) {
       const match = categories.find((name) => slugify(name) === slugify(c));
       if (match) setCategory(match);
     }
+
+    if (Number.isFinite(p) && p > 1) setPage(p);
   }, [categories]);
-
-  /* ---------- guardar los filtros en la dirección (se puede compartir) ---------- */
-  useEffect(() => {
-    // La primera vez solo se marca como lista, para no borrar lo que trae la URL
-    if (!urlReady.current) {
-      urlReady.current = true;
-      return;
-    }
-
-    const params = new URLSearchParams();
-
-    if (query.trim()) params.set("q", query.trim());
-    if (category) params.set("categoria", slugify(category));
-
-    const qs = params.toString();
-    const url = `${window.location.pathname}${qs ? `?${qs}` : ""}`;
-
-    window.history.replaceState(null, "", url);
-  }, [query, category]);
 
   /* ---------- atajo: "/" enfoca el buscador ---------- */
   useEffect(() => {
@@ -137,11 +141,43 @@ export function TemplateBrowser({ templates }: Props) {
     [templates, matchesSearch, category]
   );
 
+  /* ---------- paginación ---------- */
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const currentPage = Math.min(page, totalPages);
+  const startIndex = (currentPage - 1) * pageSize;
+  const pageItems = filtered.slice(startIndex, startIndex + pageSize);
+
+  function goToPage(n: number) {
+    setPage(Math.min(Math.max(1, n), totalPages));
+    resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  /* ---------- guardar los filtros y la página en la dirección ---------- */
+  useEffect(() => {
+    // La primera vez solo se marca como lista, para no borrar lo que trae la URL
+    if (!urlReady.current) {
+      urlReady.current = true;
+      return;
+    }
+
+    const params = new URLSearchParams();
+
+    if (query.trim()) params.set("q", query.trim());
+    if (category) params.set("categoria", slugify(category));
+    if (currentPage > 1) params.set("pagina", String(currentPage));
+
+    const qs = params.toString();
+    const url = `${window.location.pathname}${qs ? `?${qs}` : ""}`;
+
+    window.history.replaceState(null, "", url);
+  }, [query, category, currentPage]);
+
   const hasFilters = Boolean(query.trim() || category);
 
   function clearAll() {
     setQuery("");
     setCategory("");
+    setPage(1);
     inputRef.current?.focus();
   }
 
@@ -157,7 +193,10 @@ export function TemplateBrowser({ templates }: Props) {
             type="search"
             value={query}
             maxLength={MAX_QUERY}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setPage(1);
+            }}
             placeholder="Buscar por nombre, ocasión o estilo…"
             aria-label="Buscar plantillas"
             autoComplete="off"
@@ -170,6 +209,7 @@ export function TemplateBrowser({ templates }: Props) {
               type="button"
               onClick={() => {
                 setQuery("");
+                setPage(1);
                 inputRef.current?.focus();
               }}
               aria-label="Borrar búsqueda"
@@ -190,7 +230,10 @@ export function TemplateBrowser({ templates }: Props) {
               label="Todas"
               count={totalMatching}
               active={!category}
-              onClick={() => setCategory("")}
+              onClick={() => {
+                setCategory("");
+                setPage(1);
+              }}
             />
 
             {categories.map((name) => {
@@ -203,7 +246,10 @@ export function TemplateBrowser({ templates }: Props) {
                   count={count}
                   active={category === name}
                   disabled={count === 0 && category !== name}
-                  onClick={() => setCategory(category === name ? "" : name)}
+                  onClick={() => {
+                    setCategory(category === name ? "" : name);
+                    setPage(1);
+                  }}
                 />
               );
             })}
@@ -212,13 +258,20 @@ export function TemplateBrowser({ templates }: Props) {
       </div>
 
       {/* ================= Contador de resultados ================= */}
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+      <div
+        ref={resultsRef}
+        className="mt-6 flex scroll-mt-[calc(var(--banner-h)+1.5rem)] flex-wrap items-center justify-between gap-3 md:scroll-mt-[calc(var(--banner-h)+6rem)]"
+      >
         <p aria-live="polite" className="text-sm text-slate-300">
           Mostrando{" "}
-          <strong className="font-semibold text-white">{filtered.length}</strong>{" "}
+          <strong className="font-semibold text-white">
+            {filtered.length === 0
+              ? 0
+              : `${startIndex + 1}–${startIndex + pageItems.length}`}
+          </strong>{" "}
           de{" "}
-          <strong className="font-semibold text-white">{templates.length}</strong>{" "}
-          {templates.length === 1 ? "plantilla" : "plantillas"}
+          <strong className="font-semibold text-white">{filtered.length}</strong>{" "}
+          {filtered.length === 1 ? "plantilla" : "plantillas"}
         </p>
 
         {hasFilters && (
@@ -236,7 +289,14 @@ export function TemplateBrowser({ templates }: Props) {
       {/* ================= Resultados ================= */}
       <div className="mt-6">
         {filtered.length > 0 ? (
-          <TemplateGrid templates={filtered} />
+          <>
+            <TemplateGrid templates={pageItems} />
+            <Pagination
+              current={currentPage}
+              total={totalPages}
+              onChange={goToPage}
+            />
+          </>
         ) : (
           <div className="glass-card mx-auto flex max-w-lg flex-col items-center px-6 py-14 text-center">
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600/30 via-cyan-400/25 to-emerald-400/25 text-cyan-200">
@@ -303,5 +363,94 @@ function Chip({
         {count}
       </span>
     </button>
+  );
+}
+
+/* ---------------------------------------------------------------- */
+
+function getPages(current: number, total: number): (number | "…")[] {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+
+  const pages: (number | "…")[] = [1];
+  const start = Math.max(2, current - 1);
+  const end = Math.min(total - 1, current + 1);
+
+  if (start > 2) pages.push("…");
+  for (let i = start; i <= end; i++) pages.push(i);
+  if (end < total - 1) pages.push("…");
+
+  pages.push(total);
+  return pages;
+}
+
+function Pagination({
+  current,
+  total,
+  onChange,
+}: {
+  current: number;
+  total: number;
+  onChange: (page: number) => void;
+}) {
+  if (total <= 1) return null;
+
+  const arrow =
+    "flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.05] text-slate-200 transition hover:border-cyan-400/50 hover:bg-white/10 hover:text-cyan-200 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-white/10 disabled:hover:bg-white/[0.05] disabled:hover:text-slate-200";
+
+  return (
+    <nav
+      aria-label="Paginación de plantillas"
+      className="mt-12 flex items-center justify-center gap-2"
+    >
+      <button
+        type="button"
+        onClick={() => onChange(current - 1)}
+        disabled={current === 1}
+        aria-label="Página anterior"
+        className={arrow}
+      >
+        <ChevronLeft className="h-5 w-5" />
+      </button>
+
+      {/* Móvil: solo "2 / 4" para no desbordar */}
+      <span className="px-3 text-sm text-slate-300 sm:hidden">
+        <strong className="text-white">{current}</strong> / {total}
+      </span>
+
+      <div className="hidden items-center gap-2 sm:flex">
+        {getPages(current, total).map((p, i) =>
+          p === "…" ? (
+            <span key={`dots-${i}`} className="px-1 text-slate-500">
+              …
+            </span>
+          ) : (
+            <button
+              key={p}
+              type="button"
+              onClick={() => onChange(p)}
+              aria-label={`Página ${p}`}
+              aria-current={p === current ? "page" : undefined}
+              className={`h-11 min-w-11 rounded-full border px-3 text-sm font-medium transition ${
+                p === current
+                  ? "border-cyan-400/60 bg-cyan-400/15 text-cyan-200 shadow-[0_0_20px_rgba(34,211,238,0.18)]"
+                  : "border-white/10 bg-white/[0.04] text-slate-200 hover:border-white/25 hover:bg-white/[0.08]"
+              }`}
+            >
+              {p}
+            </button>
+          )
+        )}
+      </div>
+
+      <button
+        type="button"
+        onClick={() => onChange(current + 1)}
+        disabled={current === total}
+        aria-label="Página siguiente"
+        className={arrow}
+      >
+        <ChevronRight className="h-5 w-5" />
+      </button>
+    </nav>
   );
 }

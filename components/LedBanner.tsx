@@ -24,9 +24,15 @@ export default function LedBanner() {
             style={{ animationDuration: `${bannerConfig.speed}s` }}
           >
             <div className="led-group">{items}</div>
-            <div className="led-group" aria-hidden="true">{items}</div>
-            <div className="led-group" aria-hidden="true">{items}</div>
-            <div className="led-group" aria-hidden="true">{items}</div>
+            <div className="led-group" aria-hidden="true">
+              {items}
+            </div>
+            <div className="led-group" aria-hidden="true">
+              {items}
+            </div>
+            <div className="led-group" aria-hidden="true">
+              {items}
+            </div>
           </div>
         </div>
       </div>

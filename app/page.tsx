@@ -13,33 +13,42 @@ import {
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { TemplateGrid } from "@/components/templates/TemplateGrid";
-import { getAllTemplates } from "@/lib/templates/all"; 
+import { getAllTemplates } from "@/lib/templates/all";
 import { StatsShowcase, type StatItem } from "@/components/home/StatsShowcase";
 import { getCreatedRounded } from "@/lib/stats";
+
 export const revalidate = 60;
-export default async function Home() {                    // ahora async
+
+// Cuántas plantillas se muestran en el inicio (6 llena filas en 1, 2 y 3 columnas)
+const HOME_TEMPLATES = 6;
+
+export default async function Home() {
   const [templates, createdValue] = await Promise.all([
-  getAllTemplates(),
-  getCreatedRounded(),
-]);
+    getAllTemplates(),
+    getCreatedRounded(),
+  ]);
 
-const categoriesCount = new Set(templates.map((t) => t.category)).size;
+  const categoriesCount = new Set(templates.map((t) => t.category)).size;
 
-const stats: StatItem[] = [
-  ...(createdValue
-    ? [{ icon: "created" as const, value: createdValue, prefix: "+", label: "detalles creados" }]
-    : []),
-  {
-    icon: "templates",
-    value: templates.length,
-    label: templates.length === 1 ? "plantilla para elegir" : "plantillas para elegir",
-  },
-  {
-    icon: "categories",
-    value: categoriesCount,
-    label: categoriesCount === 1 ? "ocasión" : "ocasiones y estilos",
-  },
-];
+  // Selección para el inicio
+  const featured = templates.slice(0, HOME_TEMPLATES);
+
+  const stats: StatItem[] = [
+    ...(createdValue
+      ? [{ icon: "created" as const, value: createdValue, prefix: "+", label: "detalles creados" }]
+      : []),
+    {
+      icon: "templates",
+      value: templates.length,
+      label: templates.length === 1 ? "plantilla para elegir" : "plantillas para elegir",
+    },
+    {
+      icon: "categories",
+      value: categoriesCount,
+      label: categoriesCount === 1 ? "ocasión" : "ocasiones y estilos",
+    },
+  ];
+
   return (
     <>
       <Navbar />
@@ -172,12 +181,14 @@ const stats: StatItem[] = [
             </div>
           </div>
         </section>
-{/* ESTADÍSTICAS */}
-<section className="relative px-4 pb-6 sm:px-6 lg:px-8">
-  <div className="mx-auto max-w-5xl">
-    <StatsShowcase items={stats} />
-  </div>
-</section>
+
+        {/* ESTADÍSTICAS */}
+        <section className="relative px-4 pb-6 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-5xl">
+            <StatsShowcase items={stats} />
+          </div>
+        </section>
+
         {/* ================= PLANTILLAS ================= */}
         <section
           id="plantillas"
@@ -189,9 +200,9 @@ const stats: StatItem[] = [
             </p>
 
             <h2 className="mt-2 text-3xl font-bold sm:text-4xl">
-              Elige tu{" "}
+              Algunas de nuestras{" "}
               <span className="bg-gradient-to-r from-blue-500 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">
-                diseño favorito
+                favoritas
               </span>
             </h2>
 
@@ -200,7 +211,19 @@ const stats: StatItem[] = [
             </p>
           </div>
 
-          <TemplateGrid templates={templates} />
+          <TemplateGrid templates={featured} />
+
+          {templates.length > HOME_TEMPLATES && (
+            <div className="mt-12 text-center">
+              <Link
+                href="/plantillas"
+                className="btn-gradient-animated group inline-flex items-center gap-2 rounded-xl px-7 py-3.5 font-semibold text-white shadow-[0_0_30px_rgba(34,211,238,0.25)] transition hover:scale-[1.03]"
+              >
+                Ver las {templates.length} plantillas
+                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+              </Link>
+            </div>
+          )}
         </section>
 
         {/* ================= COMO FUNCIONA ================= */}
