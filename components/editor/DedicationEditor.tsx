@@ -254,12 +254,24 @@ export function DedicationEditor({ templates }: DedicationEditorProps) {
               <p className="text-sm font-medium text-cyan-300">PREVIEW</p>
             </div>
 
-            <div className="mx-auto w-full max-w-[430px] overflow-hidden rounded-[32px] border border-white/10 bg-black shadow-2xl shadow-cyan-500/10">
-              <TemplatePreview
-                templateSlug={selectedTemplate.slug}
-                content={content}
-              />
-            </div>
+<div className="mx-auto w-full max-w-[340px]">
+  <div className="relative rounded-[1.6rem] border-[4px] border-slate-700 bg-slate-900 shadow-2xl shadow-cyan-500/10 ring-1 ring-white/20">
+    {/* Botones laterales */}
+    <span className="absolute -right-[7px] top-28 h-14 w-[3px] rounded-r bg-slate-600" />
+    <span className="absolute -right-[7px] top-48 h-20 w-[3px] rounded-r bg-slate-600" />
+
+    {/* Cámara frontal */}
+    <span className="pointer-events-none absolute left-1/2 top-2 z-20 h-3 w-3 -translate-x-1/2 rounded-full bg-black ring-2 ring-slate-700" />
+
+    {/* Pantalla */}
+    <div className="overflow-hidden rounded-[1.2rem] bg-black">
+      <TemplatePreview
+        templateSlug={selectedTemplate.slug}
+        content={content}
+      />
+    </div>
+  </div>
+</div>
           </div>
         </section>
       )}
