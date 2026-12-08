@@ -32,6 +32,67 @@ export const templates: Template[] = [
       },
     ],
   },
+    {
+    id: "flor-origami",
+    slug: "flor-origami",
+    name: "Flor de Origami",
+    description:
+      "Flor de papel que florece pétalo por pétalo mientras aparece tu carta, con hojas en movimiento y pétalos que caen",
+    category: "Romántica",
+    preview: "/templates/flor-orig.png",
+    active: true,
+    schema: [
+      {
+        id: "toName",
+        type: "text",
+        label: "Nombre de la persona",
+        placeholder: "María",
+      },
+      {
+        id: "introLine",
+        type: "text",
+        label: "Título de apertura",
+        placeholder: "Una flor, para ti",
+      },
+      {
+        id: "introHint",
+        type: "text",
+        label: "Texto para abrir",
+        placeholder: "Toca para abrir",
+      },
+      {
+        id: "letterLines",
+        type: "textarea",
+        label: "Tu carta (una frase por renglón, de 4 a 6)",
+        placeholder:
+          "Eres la razón de mis sonrisas,\nla calma después de cada día,\ny el color de mis mejores momentos.\nGracias por florecer a mi lado.",
+      },
+      {
+        id: "signature",
+        type: "text",
+        label: "Firma",
+        placeholder: "— Con cariño",
+      },
+      {
+        id: "finalLine",
+        type: "text",
+        label: "Frase final",
+        placeholder: "Esta flor nunca se marchita.",
+      },
+      {
+        id: "flowerColor",
+        type: "text",
+        label: "Color de la flor (azul, rosa, roja, amarilla, morada, blanca, naranja)",
+        placeholder: "azul",
+      },
+      {
+        id: "replayText",
+        type: "text",
+        label: "Texto del botón final",
+        placeholder: "Ver otra vez",
+      },
+    ],
+  },
   {
   id: "arbol-led",
   slug: "arbol-led",

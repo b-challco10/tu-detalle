@@ -1,0 +1,128 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root { --ink: #2f3b52; --soft: rgba(47, 59, 82, 0.55); }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  background: radial-gradient(ellipse at 50% 40%, #fbfaf6 0%, #eceae3 70%, #dedcd4 100%);
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+
+/* ---------- Inicio ---------- */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4vh 6vw 9vh;
+  cursor: pointer;
+  transition: opacity 1.4s ease;
+}
+#intro.hidden { opacity: 0; pointer-events: none; }
+#intro .line {
+  font-size: clamp(20px, 5vw, 30px);
+  font-style: italic;
+  font-weight: 400;
+  text-align: center;
+  opacity: 0;
+  animation: fadeIn 2s ease 0.4s forwards;
+}
+#intro .hint {
+  font-family: "Work Sans", sans-serif;
+  font-weight: 300;
+  font-size: 12px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--soft);
+  opacity: 0;
+  animation: fadeIn 2s ease 1.6s forwards, pulse 3s ease-in-out 3.6s infinite;
+}
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+/* ---------- Destinatario ---------- */
+#toName {
+  position: fixed;
+  top: 5vh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  font-size: clamp(16px, 4vw, 22px);
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--soft);
+  opacity: 0;
+  transition: opacity 2s ease;
+  pointer-events: none;
+  text-align: center;
+}
+#toName.show { opacity: 1; }
+
+/* ---------- Carta (una línea cada vez) ---------- */
+#letter {
+  position: fixed;
+  left: 50%;
+  bottom: 8vh;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: min(88vw, 640px);
+  text-align: center;
+  pointer-events: none;
+}
+#letter p {
+  font-size: clamp(20px, 5vw, 30px);
+  font-style: italic;
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+#letter p.show { opacity: 1; transform: translateY(0); }
+
+/* ---------- Cierre ---------- */
+#closing {
+  position: fixed;
+  left: 50%;
+  bottom: 6vh;
+  transform: translateX(-50%);
+  z-index: 11;
+  width: min(88vw, 640px);
+  text-align: center;
+  pointer-events: none;
+}
+#closing p {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1.4s ease, transform 1.4s ease;
+}
+#closing p.show { opacity: 1; transform: translateY(0); }
+#signature { font-size: clamp(16px, 4vw, 20px); color: var(--soft); letter-spacing: 3px; }
+#finalLine { margin-top: 8px; font-size: clamp(20px, 5vw, 28px); font-style: italic; }
+#replay {
+  margin-top: 22px;
+  padding: 10px 34px;
+  font-family: "Work Sans", sans-serif;
+  font-weight: 300;
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid rgba(47, 59, 82, 0.35);
+  border-radius: 999px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.4s ease, background 0.3s ease;
+}
+#replay.show { opacity: 1; pointer-events: auto; }
+#replay:hover { background: rgba(47, 59, 82, 0.08); }

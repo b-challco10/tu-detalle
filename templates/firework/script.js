@@ -1,17 +1,4 @@
-/*
-  LETRA + TIEMPOS (tú la completas)
-  ---------------------------------
-  t    = segundo de la canción en que aparece la línea
-  text = la línea de la letra
-  end  = (opcional) segundo en que desaparece; si no lo pones, desaparece
-         cuando empieza la siguiente línea
 
-  Cómo sacar los tiempos:
-    1) Pon SYNC_MODE = true.
-    2) Abre la página, toca "Comenzar" y pulsa cualquier tecla cada vez que
-       empiece una línea: la consola (F12) muestra el segundo exacto.
-    3) Copia esos segundos en la lista y vuelve a poner SYNC_MODE = false.
-*/
 window.SYNC_MODE = false;
 window.LYRICS = [
   { t: 0.0,  text: "I found a love for me" },
