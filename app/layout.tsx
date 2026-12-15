@@ -122,7 +122,9 @@ return (
         crossOrigin="anonymous"
       />
     </head>
-    <body className={`${geist.className} ${pixel.variable}`}>
+    <body
+     suppressHydrationWarning
+     className={`${geist.className} ${pixel.variable}`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
