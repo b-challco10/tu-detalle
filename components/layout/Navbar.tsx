@@ -15,25 +15,22 @@ import {
   X,
   Plus,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 const navLinks = [
-  { href: "/", label: "Inicio", icon: Home, mobilePrimary: true },
+  { href: "/", label: "Inicio", icon: Home },
   {
     href: "/plantillas",
     label: "Plantillas",
     icon: LayoutTemplate,
-    mobilePrimary: true,
   },
-  { href: "/blog", label: "Blog", icon: BookOpen, mobilePrimary: true },
+  { href: "/blog", label: "Blog", icon: BookOpen},
   {
     href: "/#como-funciona",
     label: "Cómo funciona",
     icon: Sparkles,
-    mobilePrimary: false,
   },
-  { href: "/faq", label: "FAQ", icon: CircleHelp, mobilePrimary: false },
-  { href: "/sobre", label: "Sobre", icon: Info, mobilePrimary: false },
+  { href: "/faq", label: "FAQ", icon: CircleHelp},
+  { href: "/sobre", label: "Sobre", icon: Info },
 ];
 const mobileTabs = [
   { href: "/", label: "Inicio", icon: Home },
@@ -85,8 +82,6 @@ export function Navbar() {
     if (href === "/") return pathname === "/";
     return pathname.startsWith(href);
   };
-
-  const primaryLinks = navLinks.filter((l) => l.mobilePrimary);
   const overflowLinks = navLinks.filter(
     (l) => !mobileTabs.some((t) => t.href === l.href),
   );
@@ -115,16 +110,15 @@ export function Navbar() {
   const [barW, setBarW] = useState(352);
   const g = geometry(barW, total);
 
-  useEffect(() => {
-    const el = barRef.current;
-    if (!el) return;
-    const ro = new ResizeObserver(() => setBarW(el.offsetWidth));
-    ro.observe(el);
-    setBarW(el.offsetWidth);
-    return () => ro.disconnect();
-  }, []);
-
-  useEffect(() => {
+useLayoutEffect(() => {
+  const el = barRef.current;
+  if (!el) return;
+  const ro = new ResizeObserver(() => setBarW(el.offsetWidth));
+  ro.observe(el);
+  setBarW(el.offsetWidth);
+  return () => ro.disconnect();
+}, []);
+useLayoutEffect(() => {
     const geo = geometry(barW, total);
     const apply = (t: number) => {
       const raw = geo.pad + (t + 0.5) * geo.colW;
@@ -137,6 +131,7 @@ export function Navbar() {
     };
 
     const s = spring.current;
+    apply(s.cur);
     let raf = 0;
     let last = performance.now();
     const step = (now: number) => {
