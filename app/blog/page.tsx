@@ -4,6 +4,7 @@ import { ArrowRight, Clock } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { getAllPosts, formatDate } from "@/lib/blog";
+import ChristmasWalkers from "@/components/home/ChristmasWalkers";
 
 export const metadata: Metadata = {
   title: "Blog | Ideas para dedicatorias, cartas y detalles | TuDetalle",
@@ -38,6 +39,8 @@ export default function BlogPage() {
               Ideas, frases y guías para escribir dedicatorias, cartas y
               detalles que se queden en el corazón de quien los recibe.
             </p>
+            <ChristmasWalkers className="absolute inset-x-0 bottom-0" />
+            
           </div>
 
           {posts.length === 0 ? (

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import ChristmasWalkers from "@/components/home/ChristmasWalkers";
 
 export const metadata: Metadata = {
   title: "Contacto | TuDetalle",
@@ -80,6 +81,8 @@ export default function ContactoPage() {
               ¿Tienes preguntas, sugerencias o algún problema? Escríbenos y te
               ayudaremos.
             </p>
+                        <ChristmasWalkers className="absolute inset-x-0 bottom-0" />
+            
           </div>
 
           {/* Correo principal */}

@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import ChristmasWalkers from "@/components/home/ChristmasWalkers";
 
 export const metadata: Metadata = {
   title: "Sobre TuDetalle | Quiénes somos y cómo funciona",
@@ -101,6 +102,8 @@ export default function SobrePage() {
               y música para sorprender a alguien especial, y compartirlas con un
               simple enlace.
             </p>
+            <ChristmasWalkers className="absolute inset-x-0 bottom-0" />
+            
           </div>
 
           {/* Features */}

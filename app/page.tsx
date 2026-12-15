@@ -16,6 +16,7 @@ import { TemplateGrid } from "@/components/templates/TemplateGrid";
 import { getAllTemplates } from "@/lib/templates/all";
 import { StatsShowcase, type StatItem } from "@/components/home/StatsShowcase";
 import { getCreatedRounded } from "@/lib/stats";
+import ChristmasWalkers from "@/components/home/ChristmasWalkers";
 
 export const revalidate = 60;
 
@@ -180,8 +181,9 @@ export default async function Home() {
               </div>
             </div>
           </div>
+            
         </section>
-
+<ChristmasWalkers className="absolute inset-x-0 bottom-0" />
         {/* ESTADÍSTICAS */}
         <section className="relative px-4 pb-6 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-5xl">

@@ -2,7 +2,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { getAllTemplates } from "@/lib/templates/all";
 import { getCreatedLabel } from "@/lib/stats";
-
+import ChristmasWalkers from "@/components/home/ChristmasWalkers";
 import { StatsPills } from "@/components/templates/StatsPills";
 import { TemplateBrowser } from "@/components/templates/TemplateBrowser";
 
@@ -32,6 +32,7 @@ export default async function PlantillasPage() {
               createdLabel={createdLabel}
             />
           </div>
+<ChristmasWalkers className="absolute inset-x-0 bottom-0" />
 
           <TemplateBrowser templates={templates} />
         </div>

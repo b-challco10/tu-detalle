@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ChevronDown, MessageCircle } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-
+import ChristmasWalkers from "@/components/home/ChristmasWalkers";
 export const metadata: Metadata = {
   title: "Preguntas frecuentes | TuDetalle",
   description:
@@ -129,6 +129,8 @@ export default function FAQPage() {
             <p className="mt-4 text-slate-300">
               Todo lo que necesitas saber sobre TuDetalle.
             </p>
+            <ChristmasWalkers className="absolute inset-x-0 bottom-0" />
+            
           </div>
 
           <div className="mt-14 space-y-3">

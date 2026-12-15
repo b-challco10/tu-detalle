@@ -87,7 +87,7 @@ body {
   }
 }
 
-/* ---------- 04 Banner LED (matriz de puntos) ---------- */
+/* ---------- 04 Banner LED navideño (matriz de puntos) ---------- */
 
 .led-banner {
   --px: 4px; /* tamaño de cada LED */
@@ -100,19 +100,19 @@ body {
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: #03060d;
+  background: #000; /* negro puro para más contraste */
   border-bottom: 1px solid transparent;
-  border-image: linear-gradient(90deg, #2563eb, #22d3ee, #10b981) 1;
+  border-image: linear-gradient(90deg, #dc2626, #16a34a, #dc2626) 1;
 }
 
 /* El brillo va en el contenedor, porque la máscara anula el text-shadow */
 .led-screen {
   width: 100%;
   overflow: hidden;
-  filter: drop-shadow(0 0 2px rgba(34, 211, 238, 0.9))
-    drop-shadow(0 0 8px rgba(34, 211, 238, 0.45));
+filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.45))
+    drop-shadow(0 0 8px rgba(255, 70, 70, 0.6))
+    drop-shadow(0 0 12px rgba(74, 222, 128, 0.5));
 }
-
 .led-track {
   display: flex;
   align-items: center;
@@ -120,12 +120,11 @@ body {
   height: calc(var(--px) * 8);
   animation: led-scroll 40s linear infinite;
 
-  /* LEDs apagados: se ven como puntos tenues detrás del texto */
-  background: rgba(34, 211, 238, 0.13);
-
+  /* LEDs apagados: puntos tenues detrás del texto */
+    background: rgba(255, 255, 255, 0.07); /* LEDs apagados, más neutros */
   /* Convierte todo en una rejilla de puntos redondos */
-  -webkit-mask-image: radial-gradient(circle at center, #000 0 40%, transparent 46%);
-  mask-image: radial-gradient(circle at center, #000 0 40%, transparent 46%);
+  -webkit-mask-image: radial-gradient(circle at center, #000 0 48%, transparent 54%);
+  mask-image: radial-gradient(circle at center, #000 0 48%, transparent 54%);
   -webkit-mask-size: var(--px) var(--px);
   mask-size: var(--px) var(--px);
 }
@@ -147,18 +146,22 @@ body {
   line-height: calc(var(--px) * 8);
   text-transform: uppercase;
   white-space: nowrap;
-  color: #67e8f9;
+  color: #ff5252; /* rojo más vivo */
   padding-left: calc(var(--px) * 12);
 }
 
-/* Corazón pixelado (7x6 LEDs) */
+/* Los mensajes alternan rojo / verde */
+.led-item:nth-child(even) {
+  color: #5dff9a; /* verde más brillante */
+}
+
+/* Árbol de Navidad pixelado (7x8 LEDs) */
 .led-heart {
   position: relative;
   display: block;
   width: calc(var(--px) * 7);
-  height: calc(var(--px) * 6);
+  height: calc(var(--px) * 8);
   margin: 0 calc(var(--px) * 4);
-  color: #34d399;
 }
 .led-heart::before {
   content: "";
@@ -167,24 +170,41 @@ body {
   left: 0;
   width: var(--px);
   height: var(--px);
-  background: currentColor;
+  background: transparent;
   box-shadow:
-    calc(var(--px) * 1) 0 currentColor, calc(var(--px) * 2) 0 currentColor,
-    calc(var(--px) * 4) 0 currentColor, calc(var(--px) * 5) 0 currentColor,
-    0 calc(var(--px) * 1) currentColor, calc(var(--px) * 1) calc(var(--px) * 1) currentColor,
-    calc(var(--px) * 2) calc(var(--px) * 1) currentColor, calc(var(--px) * 3) calc(var(--px) * 1) currentColor,
-    calc(var(--px) * 4) calc(var(--px) * 1) currentColor, calc(var(--px) * 5) calc(var(--px) * 1) currentColor,
-    calc(var(--px) * 6) calc(var(--px) * 1) currentColor,
-    0 calc(var(--px) * 2) currentColor, calc(var(--px) * 1) calc(var(--px) * 2) currentColor,
-    calc(var(--px) * 2) calc(var(--px) * 2) currentColor, calc(var(--px) * 3) calc(var(--px) * 2) currentColor,
-    calc(var(--px) * 4) calc(var(--px) * 2) currentColor, calc(var(--px) * 5) calc(var(--px) * 2) currentColor,
-    calc(var(--px) * 6) calc(var(--px) * 2) currentColor,
-    calc(var(--px) * 1) calc(var(--px) * 3) currentColor, calc(var(--px) * 2) calc(var(--px) * 3) currentColor,
-    calc(var(--px) * 3) calc(var(--px) * 3) currentColor, calc(var(--px) * 4) calc(var(--px) * 3) currentColor,
-    calc(var(--px) * 5) calc(var(--px) * 3) currentColor,
-    calc(var(--px) * 2) calc(var(--px) * 4) currentColor, calc(var(--px) * 3) calc(var(--px) * 4) currentColor,
-    calc(var(--px) * 4) calc(var(--px) * 4) currentColor,
-    calc(var(--px) * 3) calc(var(--px) * 5) currentColor;
+    /* estrella */
+    calc(var(--px) * 3) 0 #facc15,
+    /* copa */
+    calc(var(--px) * 2) calc(var(--px) * 1) #22c55e,
+    calc(var(--px) * 3) calc(var(--px) * 1) #22c55e,
+    calc(var(--px) * 4) calc(var(--px) * 1) #22c55e,
+
+    calc(var(--px) * 1) calc(var(--px) * 2) #22c55e,
+    calc(var(--px) * 2) calc(var(--px) * 2) #ef4444,
+    calc(var(--px) * 3) calc(var(--px) * 2) #22c55e,
+    calc(var(--px) * 4) calc(var(--px) * 2) #22c55e,
+    calc(var(--px) * 5) calc(var(--px) * 2) #22c55e,
+
+    calc(var(--px) * 2) calc(var(--px) * 3) #22c55e,
+    calc(var(--px) * 3) calc(var(--px) * 3) #22c55e,
+    calc(var(--px) * 4) calc(var(--px) * 3) #22c55e,
+
+    calc(var(--px) * 1) calc(var(--px) * 4) #22c55e,
+    calc(var(--px) * 2) calc(var(--px) * 4) #22c55e,
+    calc(var(--px) * 3) calc(var(--px) * 4) #22c55e,
+    calc(var(--px) * 4) calc(var(--px) * 4) #ef4444,
+    calc(var(--px) * 5) calc(var(--px) * 4) #22c55e,
+
+    0 calc(var(--px) * 5) #22c55e,
+    calc(var(--px) * 1) calc(var(--px) * 5) #facc15,
+    calc(var(--px) * 2) calc(var(--px) * 5) #22c55e,
+    calc(var(--px) * 3) calc(var(--px) * 5) #22c55e,
+    calc(var(--px) * 4) calc(var(--px) * 5) #22c55e,
+    calc(var(--px) * 5) calc(var(--px) * 5) #ef4444,
+    calc(var(--px) * 6) calc(var(--px) * 5) #22c55e,
+    /* tronco */
+    calc(var(--px) * 3) calc(var(--px) * 6) #b45309,
+    calc(var(--px) * 3) calc(var(--px) * 7) #b45309;
 }
 
 @keyframes led-scroll {

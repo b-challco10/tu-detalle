@@ -1,0 +1,252 @@
+/* ChristmasWalkers (pixel art): personajes navideños caminando + nieve */
+
+.strip {
+  --size: 80px; /* 20 filas de sprite x 4px = pixeles enteros y nítidos */
+  --px: calc(var(--size) / 20);
+  --h: calc(var(--size) + 16px);
+  --span: 100vw; /* fallback si no hay container queries */
+  position: relative;
+  width: 100%;
+  height: var(--h);
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  container-type: inline-size;
+}
+
+@supports (width: 1cqw) {
+  .strip {
+    --span: 100cqw;
+  }
+}
+
+/* Suelo de nieve en pixeles */
+.ground {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: calc(var(--px) * 3);
+  background-color: #e3f1ff;
+  background-image: linear-gradient(90deg, #b9d6f2 0 var(--px), transparent var(--px));
+  background-size: calc(var(--px) * 7) var(--px);
+  background-repeat: repeat-x;
+  background-position: 0 calc(var(--px) * 2);
+  border-top: var(--px) solid #ffffff;
+  box-shadow: 0 -6px 18px rgba(34, 211, 238, 0.22);
+}
+
+/* ---------- Nieve en pixeles ---------- */
+.snow {
+  position: absolute;
+  inset: 0;
+}
+
+.flake {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--px);
+  height: var(--px);
+  background: #ffffff;
+  opacity: 0.95;
+  /* cae "a saltos" como en un juego retro, y se mece de lado a lado */
+  animation:
+    fall var(--fd) steps(22, end) infinite var(--fdelay),
+    sway var(--sd) steps(1, end) infinite;
+}
+
+.tint {
+  background: #cfe8ff;
+  opacity: 0.8;
+}
+
+/* copo grande: cruz de 5 pixeles */
+.big {
+  box-shadow:
+    var(--px) 0 0 currentColor,
+    calc(var(--px) * -1) 0 0 currentColor,
+    0 var(--px) 0 currentColor,
+    0 calc(var(--px) * -1) 0 currentColor;
+  color: #ffffff;
+}
+
+.big.tint {
+  color: #cfe8ff;
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(calc(var(--px) * -2));
+  }
+  to {
+    transform: translateY(calc(var(--h) - var(--px) * 4));
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: var(--sway) 0;
+  }
+}
+
+/* ---------- Caminata horizontal ---------- */
+.walker {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--px) * 2);
+  height: var(--size);
+  animation-duration: var(--dur);
+  animation-delay: var(--delay);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.ltr {
+  animation-name: walkRight;
+}
+
+.rtl {
+  animation-name: walkLeft;
+}
+
+.rtl svg {
+  transform: scaleX(-1);
+}
+
+@keyframes walkRight {
+  from {
+    transform: translateX(-120px);
+  }
+  to {
+    transform: translateX(calc(var(--span) + 120px));
+  }
+}
+
+@keyframes walkLeft {
+  from {
+    transform: translateX(calc(var(--span) + 120px));
+  }
+  to {
+    transform: translateX(-120px);
+  }
+}
+
+/* ---------- Rebote por pasos (como en un juego retro) ---------- */
+.bob {
+  height: 100%;
+  animation: bob var(--step) steps(1, end) infinite;
+}
+
+.bob svg {
+  display: block;
+  height: 100%;
+  width: auto;
+  overflow: visible;
+  shape-rendering: crispEdges;
+  image-rendering: pixelated;
+}
+
+.hop {
+  animation: hop calc(var(--step) * 2) steps(1, end) infinite;
+}
+
+@keyframes bob {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(calc(var(--px) * -1));
+  }
+}
+
+@keyframes hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  25%,
+  75% {
+    transform: translateY(calc(var(--px) * -1));
+  }
+  50% {
+    transform: translateY(calc(var(--px) * -2));
+  }
+}
+
+/* ---------- Cuadros de animación del sprite ---------- */
+.frameA,
+.frameB {
+  animation-duration: calc(var(--step) * 2);
+  animation-timing-function: steps(1, end);
+  animation-iteration-count: infinite;
+}
+
+.frameA {
+  animation-name: showA;
+}
+
+.frameB {
+  animation-name: showB;
+}
+
+@keyframes showA {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes showB {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 640px) {
+  .strip {
+    --size: 60px; /* 3px por pixel */
+  }
+
+  .hideMobile {
+    display: none;
+  }
+}
+
+/* ---------- Sin animaciones: personajes y nieve quietos ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .walker {
+    animation: none;
+    transform: none;
+    left: var(--pos);
+  }
+
+  .bob,
+  .hop {
+    animation: none;
+  }
+
+  .frameA {
+    animation: none;
+    opacity: 1;
+  }
+
+  .frameB {
+    animation: none;
+    opacity: 0;
+  }
+
+  .flake {
+    animation: none;
+    top: var(--y);
+  }
+}
