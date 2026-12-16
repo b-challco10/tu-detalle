@@ -1,43 +1,29 @@
 import type { CSSProperties } from "react";
 import s from "./ChristmasWalkers.module.css";
-
-/* ------------------------------------------------------------------ */
-/*  Paleta (cada letra de un sprite es un color)                       */
-/* ------------------------------------------------------------------ */
-
 const PALETTE: Record<string, string> = {
-  K: "#2b1b24", // contorno
-  B: "#2b1b24", // negro (cinturón, botas)
-  R: "#e53935", // rojo
-  r: "#b71c1c", // rojo oscuro (sombras)
-  W: "#ffffff", // blanco
-  w: "#d9dde3", // blanco sombreado / barba
-  S: "#fbc9a0", // piel
-  s: "#e8a77c", // piel sombreada
-  P: "#f48fb1", // mejillas
-  Y: "#ffb300", // dorado (hebilla, pompón)
-  O: "#fb8c00", // zanahoria
-  G: "#43a047", // verde gorro elfo
-  g: "#2e7d32", // verde ropa elfo
-  b: "#8d5a2b", // zapatos marrón
-  L: "#7cb342", // verde Grinch
-  l: "#4e8a1f", // verde Grinch oscuro
-  E: "#fff176", // ojos Grinch
-  N: "#b5651d", // marrón reno
-  n: "#7a4115", // marrón oscuro reno
-  T: "#d9a066", // panza reno
-  t: "#7a4b22", // ramitas del muñeco
+  K: "#2b1b24", 
+  B: "#2b1b24", 
+  R: "#e53935", 
+  r: "#b71c1c", 
+  W: "#ffffff", 
+  w: "#d9dde3", 
+  S: "#fbc9a0", 
+  s: "#e8a77c", 
+  P: "#f48fb1", 
+  Y: "#ffb300", 
+  O: "#fb8c00", 
+  G: "#43a047", 
+  g: "#2e7d32", 
+  b: "#8d5a2b", 
+  L: "#7cb342", 
+  l: "#4e8a1f", 
+  E: "#fff176", 
+  N: "#b5651d", 
+  n: "#7a4115", 
+  T: "#d9a066",
+  t: "#7a4b22", 
 };
-
-/* ------------------------------------------------------------------ */
-/*  Sprites: 20 filas de alto. "." = transparente                      */
-/*  Los personajes con 2 cuadros alternan piernas al caminar           */
-/* ------------------------------------------------------------------ */
-
 type Sprite = { w: number; frames: string[][] };
-
-/* ---------- Santa con saco (mira a la derecha) ---------- */
-
 const SANTA_BODY = [
   "..........KKKKKK....",
   "........KKRRRRRRK...",
@@ -57,7 +43,6 @@ const SANTA_BODY = [
   "..........WWWWWWWWK.",
   "..........RRRRRRRRK.",
 ];
-
 const SANTA: Sprite = {
   w: 20,
   frames: [
@@ -75,9 +60,6 @@ const SANTA: Sprite = {
     ],
   ],
 };
-
-/* ---------- Elfo ---------- */
-
 const ELF_BODY = [
   "....KKKKK.......",
   "...KGGGGGK......",
@@ -115,9 +97,6 @@ const ELF: Sprite = {
     ],
   ],
 };
-
-/* ---------- Grinch con gorro ---------- */
-
 const GRINCH_BODY = [
   "......KKKKKK......",
   ".....KRRRRRRK.....",
@@ -137,7 +116,6 @@ const GRINCH_BODY = [
   "...KRRrRRRRrRRK...",
   "...KKWWWWWWWWKK...",
 ];
-
 const GRINCH: Sprite = {
   w: 18,
   frames: [
@@ -155,9 +133,6 @@ const GRINCH: Sprite = {
     ],
   ],
 };
-
-/* ---------- Muñeco de nieve con gorro de Santa ---------- */
-
 const SNOWMAN: Sprite = {
   w: 18,
   frames: [
@@ -185,9 +160,6 @@ const SNOWMAN: Sprite = {
     ],
   ],
 };
-
-/* ---------- Reno Rodolfo (mira a la derecha, 24 columnas) ---------- */
-
 const REINDEER_BODY = [
   "..............K...K.....",
   "..............KK.KK.....",
@@ -205,7 +177,6 @@ const REINDEER_BODY = [
   "...KNTTTTTTTTTTNK.......",
   "...KKNNNNNNNNNNKK.......",
 ];
-
 const REINDEER: Sprite = {
   w: 24,
   frames: [
@@ -227,14 +198,8 @@ const REINDEER: Sprite = {
     ],
   ],
 };
-
-/* ------------------------------------------------------------------ */
-/*  Render de un sprite: junta pixeles contiguos del mismo color       */
-/* ------------------------------------------------------------------ */
-
 function Frame({ rows, cls }: { rows: string[]; cls?: string }) {
   const rects: { x: number; y: number; w: number; c: string }[] = [];
-
   rows.forEach((row, y) => {
     let x = 0;
     while (x < row.length) {
@@ -249,7 +214,6 @@ function Frame({ rows, cls }: { rows: string[]; cls?: string }) {
       x = end + 1;
     }
   });
-
   return (
     <g className={cls}>
       {rects.map((r, i) => (
@@ -258,7 +222,6 @@ function Frame({ rows, cls }: { rows: string[]; cls?: string }) {
     </g>
   );
 }
-
 function PixelSprite({ sprite }: { sprite: Sprite }) {
   const h = sprite.frames[0].length;
   const animated = sprite.frames.length > 1;
@@ -270,12 +233,6 @@ function PixelSprite({ sprite }: { sprite: Sprite }) {
     </svg>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/*  Nieve en pixeles (posiciones "aleatorias" pero deterministas,      */
-/*  así no hay diferencias entre servidor y navegador)                 */
-/* ------------------------------------------------------------------ */
-
 function makeFlakes(count: number) {
   return Array.from({ length: count }, (_, i) => {
     const r = (n: number) => {
@@ -295,13 +252,7 @@ function makeFlakes(count: number) {
     };
   });
 }
-
-/* ------------------------------------------------------------------ */
-/*  Configuración de cada personaje                                    */
-/* ------------------------------------------------------------------ */
-
 export type WalkerId = "santa" | "reindeer" | "snowman" | "elf" | "grinch";
-
 type WalkerConfig = {
   sprite: Sprite;
   dur: number; // segundos para cruzar la pantalla
@@ -312,7 +263,6 @@ type WalkerConfig = {
   hop?: boolean; // el muñeco de nieve salta en vez de caminar
   hideOnMobile?: boolean;
 };
-
 const WALKERS: Record<WalkerId, WalkerConfig> = {
   elf: { sprite: ELF, dur: 24, delay: -3, dir: "ltr", pos: "8%", step: 0.25, hideOnMobile: true },
   reindeer: { sprite: REINDEER, dur: 34, delay: -18, dir: "ltr", pos: "40%", step: 0.3 },
@@ -322,23 +272,13 @@ const WALKERS: Record<WalkerId, WalkerConfig> = {
 };
 
 const DEFAULT_ORDER: WalkerId[] = ["elf", "reindeer", "santa", "snowman", "grinch"];
-
-/* ------------------------------------------------------------------ */
-/*  Componente                                                         */
-/* ------------------------------------------------------------------ */
-
 type Props = {
-  /** Qué personajes mostrar. Por defecto, todos. */
   characters?: WalkerId[];
-  /** Multiplicador de velocidad (1 = normal, 2 = el doble de rápido). */
   speed?: number;
-  /** Muestra el suelo de nieve. */
   ground?: boolean;
-  /** Cantidad de copos de nieve cayendo (0 = sin nieve). */
   snow?: number;
   className?: string;
 };
-
 export default function ChristmasWalkers({
   characters = DEFAULT_ORDER,
   speed = 1,
@@ -347,7 +287,6 @@ export default function ChristmasWalkers({
   className = "",
 }: Props) {
   const flakes = makeFlakes(snow);
-
   return (
     <div className={`${s.strip} ${className}`} aria-hidden="true">
       {snow > 0 && (
@@ -371,9 +310,7 @@ export default function ChristmasWalkers({
           })}
         </div>
       )}
-
       {ground && <div className={s.ground} />}
-
       {characters.map((id) => {
         const w = WALKERS[id];
         const style = {
@@ -382,7 +319,6 @@ export default function ChristmasWalkers({
           "--step": `${w.step / speed}s`,
           "--pos": w.pos,
         } as CSSProperties;
-
         return (
           <div
             key={id}

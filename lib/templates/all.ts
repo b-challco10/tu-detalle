@@ -19,7 +19,7 @@ export async function getAllTemplates(): Promise<Template[]> {
     (item) => !codeSlugs.has(item.slug)
   );
 
-  return [...fromCode, ...fromDb];
+  return [...fromDb, ...fromCode];
 }
 
 export async function getTemplateBySlug(
