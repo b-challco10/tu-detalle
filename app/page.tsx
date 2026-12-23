@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   Check,
@@ -36,12 +37,22 @@ export default async function Home() {
 
   const stats: StatItem[] = [
     ...(createdValue
-      ? [{ icon: "created" as const, value: createdValue, prefix: "+", label: "detalles creados" }]
+      ? [
+          {
+            icon: "created" as const,
+            value: createdValue,
+            prefix: "+",
+            label: "detalles creados",
+          },
+        ]
       : []),
     {
       icon: "templates",
       value: templates.length,
-      label: templates.length === 1 ? "plantilla para elegir" : "plantillas para elegir",
+      label:
+        templates.length === 1
+          ? "plantilla para elegir"
+          : "plantillas para elegir",
     },
     {
       icon: "categories",
@@ -86,7 +97,10 @@ export default async function Home() {
               </h1>
 
               <p className="mx-auto mt-6 max-w-xl text-base leading-7 text-slate-300 sm:text-lg lg:mx-0">
-                Plataforma interactiva en línea para crear dedicatorias personalizadas con fotografías, música de fondo, mensajes emotivos y animaciones. Comparte un enlace único y sorprende a esa persona especial en su día.
+                Plataforma interactiva en línea para crear dedicatorias
+                personalizadas con fotografías, música de fondo, mensajes
+                emotivos y animaciones. Comparte un enlace único y sorprende a
+                esa persona especial en su día.
               </p>
 
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
@@ -107,7 +121,11 @@ export default async function Home() {
               </div>
 
               <div className="mt-8 flex flex-wrap justify-center gap-3 text-sm text-slate-200 lg:justify-start">
-                {["Sin complicaciones", "Comparte por enlace", "100% Personalizable"].map((text) => (
+                {[
+                  "Sin complicaciones",
+                  "Comparte por enlace",
+                  "100% Personalizable",
+                ].map((text) => (
                   <span
                     key={text}
                     className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 backdrop-blur-md"
@@ -137,12 +155,14 @@ export default async function Home() {
                     <div className="absolute inset-0 bg-gradient-to-b from-blue-500/15 via-transparent to-emerald-500/15" />
 
                     <div className="relative">
-                      <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 via-cyan-400 to-emerald-400 shadow-[0_0_40px_rgba(34,211,238,0.4)]">
-                        <Heart
-                          className="h-10 w-10 text-white"
-                          fill="currentColor"
-                        />
-                      </div>
+                      <Image
+                        src="/logo-corazon.svg"
+                        alt=""
+                        width={56}
+                        height={56}
+                        priority
+                        className="mx-auto mb-4 h-14 w-14"
+                      />
 
                       <p className="text-xs uppercase tracking-[0.25em] text-slate-400">
                         Una dedicatoria especial
@@ -159,7 +179,8 @@ export default async function Home() {
                       </div>
 
                       <p className="mx-auto mt-7 max-w-xs text-sm leading-7 text-slate-300">
-                        Hay personas que llegan a nuestra vida y hacen que todo sea un poquito más bonito.
+                        Hay personas que llegan a nuestra vida y hacen que todo
+                        sea un poquito más bonito.
                       </p>
 
                       <div className="mt-6 text-sm text-slate-400">
@@ -181,9 +202,8 @@ export default async function Home() {
               </div>
             </div>
           </div>
-            
         </section>
-<ChristmasWalkers className="absolute inset-x-0 bottom-0" />
+        <ChristmasWalkers className="absolute inset-x-0 bottom-0" />
         {/* ESTADÍSTICAS */}
         <section className="relative px-4 pb-6 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-5xl">
@@ -209,7 +229,9 @@ export default async function Home() {
             </h2>
 
             <p className="mt-4 max-w-xl text-slate-300">
-              Cada plantilla incluye animaciones interactivas, música personalizada, marcos de fotografías y efectos visuales diseñados para emocionar.
+              Cada plantilla incluye animaciones interactivas, música
+              personalizada, marcos de fotografías y efectos visuales diseñados
+              para emocionar.
             </p>
           </div>
 
@@ -249,7 +271,9 @@ export default async function Home() {
               </h2>
 
               <p className="mt-4 text-slate-300">
-                Nosotros ponemos la tecnología digital y los componentes interactivos. Tú pones los recuerdos, las fotografías y el sentimiento.
+                Nosotros ponemos la tecnología digital y los componentes
+                interactivos. Tú pones los recuerdos, las fotografías y el
+                sentimiento.
               </p>
             </div>
 
@@ -289,7 +313,9 @@ export default async function Home() {
                 ¿Por qué regalar una dedicatoria digital en Tu Detalle?
               </h2>
               <p className="mt-4 text-slate-300 max-w-2xl mx-auto">
-                En la era digital, los detalles que trascienden son aquellos que combinan la tecnología con la emoción sincera. Nuestra misión es ayudarte a estrechar distancias y conmover corazones.
+                En la era digital, los detalles que trascienden son aquellos que
+                combinan la tecnología con la emoción sincera. Nuestra misión es
+                ayudarte a estrechar distancias y conmover corazones.
               </p>
             </div>
 
@@ -300,7 +326,13 @@ export default async function Home() {
                   Innovación en cada mensaje
                 </h3>
                 <p>
-                  A diferencia de una tarjeta de papel tradicional o un mensaje de texto común, <strong>Tu Detalle</strong> transforma tus sentimientos en una experiencia web inmersiva. Al integrar animaciones fluidas, música de fondo y galerías fotográficas en una sola vista optimizada para celulares y computadoras, garantizamos que el impacto emocional sea inolvidable y perdure en el tiempo mediante un enlace web privado.
+                  A diferencia de una tarjeta de papel tradicional o un mensaje
+                  de texto común, <strong>Tu Detalle</strong> transforma tus
+                  sentimientos en una experiencia web inmersiva. Al integrar
+                  animaciones fluidas, música de fondo y galerías fotográficas
+                  en una sola vista optimizada para celulares y computadoras,
+                  garantizamos que el impacto emocional sea inolvidable y
+                  perdure en el tiempo mediante un enlace web privado.
                 </p>
               </div>
 
@@ -310,7 +342,12 @@ export default async function Home() {
                   Privacidad y facilidad de uso
                 </h3>
                 <p>
-                  Diseñamos nuestra plataforma priorizando la simplicidad técnica. No necesitas conocimientos de programación ni diseño gráfico avanzado. En menos de cinco minutos, cualquier usuario puede configurar su plantilla, verificar una vista previa en tiempo real y obtener una URL lista para compartir con total seguridad y confianza.
+                  Diseñamos nuestra plataforma priorizando la simplicidad
+                  técnica. No necesitas conocimientos de programación ni diseño
+                  gráfico avanzado. En menos de cinco minutos, cualquier usuario
+                  puede configurar su plantilla, verificar una vista previa en
+                  tiempo real y obtener una URL lista para compartir con total
+                  seguridad y confianza.
                 </p>
               </div>
             </div>
@@ -354,38 +391,61 @@ export default async function Home() {
                 <HelpCircle className="h-4 w-4" />
                 Resolvemos tus dudas
               </div>
-              <h2 className="text-3xl font-bold sm:text-4xl">Preguntas Frecuentes</h2>
+              <h2 className="text-3xl font-bold sm:text-4xl">
+                Preguntas Frecuentes
+              </h2>
               <p className="mt-3 text-slate-300">
-                Todo lo que necesitas saber sobre la creación y compartición de tus dedicatorias en línea.
+                Todo lo que necesitas saber sobre la creación y compartición de
+                tus dedicatorias en línea.
               </p>
             </div>
 
             <div className="space-y-6">
               <div className="glass-card p-6 rounded-2xl border border-white/10">
-                <h3 className="font-semibold text-white text-base">¿Cómo se comparte la dedicatoria con esa persona especial?</h3>
+                <h3 className="font-semibold text-white text-base">
+                  ¿Cómo se comparte la dedicatoria con esa persona especial?
+                </h3>
                 <p className="mt-2 text-sm text-slate-300 leading-relaxed">
-                  Una vez que personalices y guardes tu dedicatoria, el sistema te proporcionará un enlace web único (URL). Puedes copiarlo y enviárselo por WhatsApp, Messenger, correo electrónico o cualquier red social de tu preferencia.
+                  Una vez que personalices y guardes tu dedicatoria, el sistema
+                  te proporcionará un enlace web único (URL). Puedes copiarlo y
+                  enviárselo por WhatsApp, Messenger, correo electrónico o
+                  cualquier red social de tu preferencia.
                 </p>
               </div>
 
               <div className="glass-card p-6 rounded-2xl border border-white/10">
-                <h3 className="font-semibold text-white text-base">¿Las plantillas incluyen música y animaciones interactivas?</h3>
+                <h3 className="font-semibold text-white text-base">
+                  ¿Las plantillas incluyen música y animaciones interactivas?
+                </h3>
                 <p className="mt-2 text-sm text-slate-300 leading-relaxed">
-                  Sí, todas nuestras plantillas base vienen integradas con efectos de animación fluidos, marcos estéticos y la opción de configurar elementos multimedia para que la experiencia del usuario sea completamente envolvente.
+                  Sí, todas nuestras plantillas base vienen integradas con
+                  efectos de animación fluidos, marcos estéticos y la opción de
+                  configurar elementos multimedia para que la experiencia del
+                  usuario sea completamente envolvente.
                 </p>
               </div>
 
               <div className="glass-card p-6 rounded-2xl border border-white/10">
-                <h3 className="font-semibold text-white text-base">¿Puedo utilizar mis propias fotografías y textos personalizados?</h3>
+                <h3 className="font-semibold text-white text-base">
+                  ¿Puedo utilizar mis propias fotografías y textos
+                  personalizados?
+                </h3>
                 <p className="mt-2 text-sm text-slate-300 leading-relaxed">
-                  ¡Por supuesto! La plataforma está diseñada para que puedas redactar tus propios mensajes personalizados, cambiar títulos y subir las imágenes que prefieras desde tu computadora o teléfono móvil.
+                  ¡Por supuesto! La plataforma está diseñada para que puedas
+                  redactar tus propios mensajes personalizados, cambiar títulos
+                  y subir las imágenes que prefieras desde tu computadora o
+                  teléfono móvil.
                 </p>
               </div>
 
               <div className="glass-card p-6 rounded-2xl border border-white/10">
-                <h3 className="font-semibold text-white text-base">¿Cuánto tiempo permanece activo el enlace de la dedicatoria?</h3>
+                <h3 className="font-semibold text-white text-base">
+                  ¿Cuánto tiempo permanece activo el enlace de la dedicatoria?
+                </h3>
                 <p className="mt-2 text-sm text-slate-300 leading-relaxed">
-                  Los enlaces generados se mantienen activos en nuestros servidores de manera continua para que esa persona especial pueda ingresar a revivir el momento cuantas veces lo desee.
+                  Los enlaces generados se mantienen activos en nuestros
+                  servidores de manera continua para que esa persona especial
+                  pueda ingresar a revivir el momento cuantas veces lo desee.
                 </p>
               </div>
             </div>
@@ -409,7 +469,8 @@ export default async function Home() {
               </h2>
 
               <p className="mx-auto mt-4 max-w-xl text-slate-200">
-                Crea ahora una dedicatoria personalizada y conviértela en un recuerdo digital que podrá guardar y atesorar para siempre.
+                Crea ahora una dedicatoria personalizada y conviértela en un
+                recuerdo digital que podrá guardar y atesorar para siempre.
               </p>
 
               <Link

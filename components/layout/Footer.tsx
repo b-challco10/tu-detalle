@@ -1,8 +1,6 @@
-// components/layout/Footer.tsx
-
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Heart, Sparkles } from "lucide-react";
-
+import { ArrowRight, Sparkles } from "lucide-react";
 const columns = [
   {
     title: "Producto",
@@ -48,9 +46,13 @@ export function Footer() {
           {/* Marca */}
           <div>
             <Link href="/" className="inline-flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 via-cyan-400 to-emerald-400 shadow-[0_0_25px_rgba(34,211,238,0.3)]">
-                <Heart className="h-5 w-5 text-white" fill="currentColor" />
-              </div>
+              <Image
+  src="/logo-corazon.svg"
+  alt=""
+  width={40}
+  height={40}
+  className="h-10 w-10"
+/>
 
               <span className="text-xl font-bold text-white">
                 Tu
