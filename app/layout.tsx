@@ -66,7 +66,7 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "Tu Detalle | Cartas y Regalos Digitales Personalizados",
+    title: "Tu Detalle | Regalos Digitales Personalizados",
     description:
       "Crea detalles únicos con fotos, mensajes y música personalizada para ocasiones especiales.",
     url: "https://www.tu-detalle.com",
@@ -79,14 +79,14 @@ export const metadata: Metadata = {
         url: "/og-banner.png",
         width: 1200,
         height: 630,
-        alt: "Plataforma de regalos y cartas digitales personalizadas - Tu Detalle",
+        alt: "Plataforma de regalos digitales personalizadas - Tu Detalle",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Tu Detalle | Cartas y Regalos Digitales Personalizados",
+    title: "Tu Detalle | Regalos Digitales Personalizados",
     description:
       "Crea detalles únicos con fotos, mensajes y música personalizada para ocasiones especiales.",
     images: ["/og-banner.png"],
@@ -110,7 +110,7 @@ export default function RootLayout({
     operatingSystem: "All",
     browserRequirements: "Requires JavaScript",
     description:
-      "Plataforma web para personalizar cartas y detalles digitales interactivos.",
+      "Plataforma web para personalizar detalles digitales interactivos.",
   };
 
 return (
