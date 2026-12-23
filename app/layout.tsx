@@ -56,13 +56,13 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "/logo1.png",
+        url: "/logo-corazon.svg",
         sizes: "512x512",
-        type: "image/png",
+        type: "image/svg+xml",
       },
     ],
-    shortcut: ["/logo1.png"],
-    apple: ["/logo1.png"],
+    shortcut: ["/logo-corazon.svg"],
+    apple: ["/logo-corazon.svg"],
   },
 
   openGraph: {

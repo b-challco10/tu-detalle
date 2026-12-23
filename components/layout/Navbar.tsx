@@ -1,5 +1,5 @@
 "use client";
-
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -23,13 +23,13 @@ const navLinks = [
     label: "Plantillas",
     icon: LayoutTemplate,
   },
-  { href: "/blog", label: "Blog", icon: BookOpen},
+  { href: "/blog", label: "Blog", icon: BookOpen },
   {
     href: "/#como-funciona",
     label: "Cómo funciona",
     icon: Sparkles,
   },
-  { href: "/faq", label: "FAQ", icon: CircleHelp},
+  { href: "/faq", label: "FAQ", icon: CircleHelp },
   { href: "/sobre", label: "Sobre", icon: Info },
 ];
 const mobileTabs = [
@@ -110,15 +110,15 @@ export function Navbar() {
   const [barW, setBarW] = useState(352);
   const g = geometry(barW, total);
 
-useLayoutEffect(() => {
-  const el = barRef.current;
-  if (!el) return;
-  const ro = new ResizeObserver(() => setBarW(el.offsetWidth));
-  ro.observe(el);
-  setBarW(el.offsetWidth);
-  return () => ro.disconnect();
-}, []);
-useLayoutEffect(() => {
+  useLayoutEffect(() => {
+    const el = barRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setBarW(el.offsetWidth));
+    ro.observe(el);
+    setBarW(el.offsetWidth);
+    return () => ro.disconnect();
+  }, []);
+  useLayoutEffect(() => {
     const geo = geometry(barW, total);
     const apply = (t: number) => {
       const raw = geo.pad + (t + 0.5) * geo.colW;
@@ -189,18 +189,23 @@ useLayoutEffect(() => {
               : "bg-[#080810]/30 shadow-none"
           }`}
         >
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 via-cyan-400 to-emerald-400 shadow-[0_0_20px_rgba(34,211,238,0.35)]">
-              <Heart className="h-4 w-4 text-white" fill="currentColor" />
-            </div>
-            <span className="text-lg font-bold text-white">
-              Tu
-              <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">
-                Detalle
-              </span>
-            </span>
-          </Link>
+{/* Logo */}
+<Link href="/" className="flex items-center gap-2.5">
+<Image
+  src="/logo-corazon.svg"
+  alt=""
+  width={40}
+  height={40}
+  priority
+  className="h-10 w-10"
+/>
+  <span className="text-lg font-bold text-white">
+    Tu
+    <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">
+      Detalle
+    </span>
+  </span>
+</Link>
 
           {/* Links */}
           <ul className="flex items-center gap-1">
@@ -237,7 +242,8 @@ useLayoutEffect(() => {
       <header className="pointer-events-none fixed inset-x-0 bottom-3 z-50 flex justify-center px-1.5 pb-[env(safe-area-inset-bottom)] md:hidden">
         <div
           ref={moreRef}
-className="pointer-events-auto relative w-full max-w-[480px]"        >
+          className="pointer-events-auto relative w-full max-w-[480px]"
+        >
           <div ref={barRef} className="relative" style={{ height: MOBILE_H }}>
             {/* Glass recortado */}
             <div
@@ -267,7 +273,9 @@ className="pointer-events-auto relative w-full max-w-[480px]"        >
               ref={bubbleRef}
               className="pointer-events-none absolute left-0 top-0 h-0 w-0"
             >
-<span className="absolute -left-[24px] -top-[18px] flex h-[48px] w-[48px] items-center justify-center rounded-full border border-white/25 bg-[#080810]/60 bg-[image:linear-gradient(rgba(34,211,238,0.2),rgba(34,211,238,0.2))] text-cyan-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_0_24px_rgba(34,211,238,0.25)] backdrop-blur-xl">                <BubbleIcon
+              <span className="absolute -left-[24px] -top-[18px] flex h-[48px] w-[48px] items-center justify-center rounded-full border border-white/25 bg-[#080810]/60 bg-[image:linear-gradient(rgba(34,211,238,0.2),rgba(34,211,238,0.2))] text-cyan-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_0_24px_rgba(34,211,238,0.25)] backdrop-blur-xl">
+                {" "}
+                <BubbleIcon
                   key={`${activeIndex}-${moreOpen}`}
                   className="nav-pop h-6 w-6"
                 />

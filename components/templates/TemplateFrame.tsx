@@ -1,8 +1,6 @@
 "use client";
-
+import Image from "next/image";
 import { useState } from "react";
-import { Heart } from "lucide-react";
-
 interface TemplateFrameProps {
   src: string;
   title?: string;
@@ -23,7 +21,9 @@ export function TemplateFrame({
   const loaded = loadedSrc === src;
 
   return (
-    <div className={`relative w-full overflow-hidden bg-[#080810] ${heightClassName}`}>
+    <div
+      className={`relative w-full overflow-hidden bg-[#080810] ${heightClassName}`}
+    >
       {/* Pantalla de carga */}
       <div
         role="status"
@@ -36,9 +36,14 @@ export function TemplateFrame({
           <div className="absolute inset-0 animate-spin rounded-full bg-[conic-gradient(from_0deg,transparent_0%,#2563eb_30%,#22d3ee_65%,#34d399_100%)] motion-reduce:animate-none" />
           <div className="absolute inset-[3px] rounded-full bg-[#0b0b16]" />
 
-          <div className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 via-cyan-400 to-emerald-400 shadow-[0_0_35px_rgba(34,211,238,0.5)]">
-            <Heart className="h-6 w-6 text-white" fill="currentColor" />
-          </div>
+          <Image
+            src="/logo-corazon.svg"
+            alt=""
+            width={56}
+            height={56}
+            priority
+            className="relative h-14 w-14"
+          />
         </div>
 
         <p className="text-sm text-slate-300">{label}</p>

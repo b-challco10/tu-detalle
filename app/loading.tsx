@@ -1,5 +1,5 @@
 import { Heart } from "lucide-react";
-
+import Image from "next/image";
 // app/loading.tsx
 // Next.js lo muestra automáticamente mientras carga una página.
 export default function Loading() {
@@ -49,9 +49,14 @@ export default function Loading() {
           <div className="absolute inset-0 animate-spin rounded-full bg-[conic-gradient(from_0deg,transparent_0%,#2563eb_30%,#22d3ee_65%,#34d399_100%)] motion-reduce:animate-none" />
           <div className="absolute inset-[3px] rounded-full bg-[#0b0b16]" />
 
-          <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 via-cyan-400 to-emerald-400 shadow-[0_0_40px_rgba(34,211,238,0.5)]">
-            <Heart className="h-7 w-7 text-white" fill="currentColor" />
-          </div>
+          <Image
+            src="/logo-corazon.svg"
+            alt=""
+            width={56}
+            height={56}
+            priority
+            className="relative h-14 w-14"
+          />
         </div>
 
         <p className="mt-6 text-2xl font-bold text-white">
@@ -61,7 +66,9 @@ export default function Loading() {
           </span>
         </p>
 
-        <p className="mt-2 text-sm text-slate-300">Preparando tu experiencia…</p>
+        <p className="mt-2 text-sm text-slate-300">
+          Preparando tu experiencia…
+        </p>
 
         {/* Barra indeterminada */}
         <div className="relative mt-6 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
