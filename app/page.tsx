@@ -67,21 +67,26 @@ export default async function Home() {
 
       <main className="overflow-hidden bg-[#080810] text-white">
         {/* ================= HERO ================= */}
-        <section className="relative flex items-center px-4 pb-20 pt-16 sm:px-6 md:min-h-screen md:pt-32 lg:px-8">
-          {/* Background glow */}
-          <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            <div className="absolute left-1/2 top-20 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-blue-600/25 blur-[140px]" />
-            <div className="absolute -left-40 top-1/2 h-[350px] w-[350px] rounded-full bg-cyan-400/15 blur-[120px]" />
-            <div className="absolute -right-40 bottom-0 h-[400px] w-[400px] rounded-full bg-emerald-400/15 blur-[120px]" />
-          </div>
-
-          {/* Stars */}
-          <div className="pointer-events-none absolute inset-0 opacity-30 [background-image:radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.25)_1px,transparent_0)] [background-size:45px_45px]" />
-
+        <section className="relative flex items-center bg-[#080810] px-4 pb-20 pt-16 sm:px-6 md:min-h-screen md:pt-32 lg:px-8">
+          {/* Imagen de fondo del Hero (sin transparencia) */}
+          {/* Imagen de fondo del Hero */}
+<div className="pointer-events-none absolute inset-0 overflow-hidden">
+  <Image
+    src="/heros.jpeg"
+    alt=""
+    fill
+    priority
+    sizes="(max-width: 1023px) 180vh, 100vw"
+    className="object-cover object-[66%_center] opacity-35 lg:object-[30%_center] lg:opacity-100"
+  />
+  {/* Degradado lateral: solo en computadora */}
+<div className="absolute inset-0 hidden bg-gradient-to-r from-[#080810] from-20% via-[#080810]/70 via-40% to-transparent to-60% lg:block" />  {/* Fusión con el resto de la página */}
+  <div className="absolute inset-0 bg-gradient-to-b from-[#080810]/50 via-transparent to-[#080810]" />
+</div>
           <div className="relative mx-auto grid w-full max-w-7xl items-center gap-16 lg:grid-cols-2">
             {/* LEFT */}
             <div className="text-center lg:text-left">
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/10 px-4 py-2 text-sm text-cyan-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] backdrop-blur-md">
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-[#080810]/80 px-4 py-2 text-sm text-cyan-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] backdrop-blur-md">
                 <Sparkles className="h-4 w-4" />
                 Crea algo que nunca olvidará
               </div>
@@ -114,7 +119,7 @@ export default async function Home() {
 
                 <a
                   href="#como-funciona"
-                  className="rounded-xl border border-white/15 bg-white/[0.06] px-6 py-3.5 text-center font-semibold text-slate-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md transition hover:bg-white/[0.1]"
+                  className="rounded-xl border border-white/15 bg-[#080810]/75 px-6 py-3.5 text-center font-semibold text-slate-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md transition hover:bg-white/[0.1]"
                 >
                   ¿Cómo funciona?
                 </a>
@@ -128,77 +133,12 @@ export default async function Home() {
                 ].map((text) => (
                   <span
                     key={text}
-                    className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 backdrop-blur-md"
+                    className="flex items-center gap-2 rounded-full border border-white/10 bg-[#080810]/75 px-3.5 py-1.5 backdrop-blur-md"
                   >
                     <Check className="h-4 w-4 text-emerald-400" />
                     {text}
                   </span>
                 ))}
-              </div>
-            </div>
-
-            {/* RIGHT - VISUAL */}
-            <div className="relative mx-auto w-full max-w-md">
-              <div className="absolute -inset-10 rounded-full bg-gradient-to-r from-blue-600/25 via-cyan-400/25 to-emerald-400/25 blur-3xl" />
-
-              {/* Marco de vidrio */}
-              <div className="relative rounded-[32px] border border-white/15 bg-white/[0.06] p-3 shadow-[0_0_60px_rgba(56,189,248,0.2),inset_0_1px_0_rgba(255,255,255,0.2)] backdrop-blur-2xl">
-                <div className="overflow-hidden rounded-[25px] border border-white/10 bg-[#080810]/80">
-                  {/* barra del navegador */}
-                  <div className="flex items-center gap-2 border-b border-white/10 px-5 py-4">
-                    <div className="h-2.5 w-2.5 rounded-full bg-rose-400/70" />
-                    <div className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
-                    <div className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
-                  </div>
-
-                  <div className="relative px-6 py-12 text-center">
-                    <div className="absolute inset-0 bg-gradient-to-b from-blue-500/15 via-transparent to-emerald-500/15" />
-
-                    <div className="relative">
-                      <Image
-                        src="/logo-corazon.svg"
-                        alt=""
-                        width={56}
-                        height={56}
-                        priority
-                        className="mx-auto mb-4 h-14 w-14"
-                      />
-
-                      <p className="text-xs uppercase tracking-[0.25em] text-slate-400">
-                        Una dedicatoria especial
-                      </p>
-
-                      <h2 className="mt-4 text-3xl font-bold">
-                        Para alguien especial
-                      </h2>
-
-                      <div className="mx-auto mt-6 h-40 w-40 overflow-hidden rounded-full border-4 border-white/10 bg-gradient-to-br from-blue-500/25 to-emerald-500/25">
-                        <div className="flex h-full items-center justify-center">
-                          <ImageIcon className="h-10 w-10 text-cyan-300/70" />
-                        </div>
-                      </div>
-
-                      <p className="mx-auto mt-7 max-w-xs text-sm leading-7 text-slate-300">
-                        Hay personas que llegan a nuestra vida y hacen que todo
-                        sea un poquito más bonito.
-                      </p>
-
-                      <div className="mt-6 text-sm text-slate-400">
-                        Con cariño ♥
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* floating music */}
-              <div className="absolute -right-3 top-20 flex h-12 w-12 items-center justify-center rounded-full border border-cyan-400/30 bg-white/[0.08] text-cyan-200 shadow-[0_8px_30px_rgba(34,211,238,0.25)] backdrop-blur-xl sm:-right-6">
-                <Music className="h-5 w-5" />
-              </div>
-
-              {/* floating spark */}
-              <div className="absolute -left-3 bottom-24 flex h-12 w-12 items-center justify-center rounded-full border border-emerald-400/30 bg-white/[0.08] text-emerald-200 shadow-[0_8px_30px_rgba(52,211,153,0.25)] backdrop-blur-xl sm:-left-6">
-                <WandSparkles className="h-5 w-5" />
               </div>
             </div>
           </div>
@@ -227,12 +167,6 @@ export default async function Home() {
                 favoritas
               </span>
             </h2>
-
-            <p className="mt-4 max-w-xl text-slate-300">
-              Cada plantilla incluye animaciones interactivas, música
-              personalizada, marcos de fotografías y efectos visuales diseñados
-              para emocionar.
-            </p>
           </div>
 
           <TemplateGrid templates={featured} />
@@ -257,7 +191,7 @@ export default async function Home() {
         >
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
             <div className="absolute left-1/4 top-1/3 h-[320px] w-[320px] rounded-full bg-blue-600/20 blur-[120px]" />
-            <div className="absolute right-1/4 bottom-0 h-[320px] w-[320px] rounded-full bg-emerald-400/15 blur-[120px]" />
+            <div className="absolute bottom-0 right-1/4 h-[320px] w-[320px] rounded-full bg-emerald-400/15 blur-[120px]" />
           </div>
 
           <div className="relative mx-auto max-w-7xl">
@@ -303,25 +237,25 @@ export default async function Home() {
         </section>
 
         {/* ================= SECCIÓN DE CONTENIDO INFORMATIVO (NUEVO PARA ADSENSE) ================= */}
-        <section className="relative border-t border-white/5 px-4 py-24 sm:px-6 lg:px-8 bg-black/20">
+        <section className="relative border-t border-white/5 bg-black/20 px-4 py-24 sm:px-6 lg:px-8">
           <div className="relative mx-auto max-w-5xl">
-            <div className="text-center mb-16">
+            <div className="mb-16 text-center">
               <p className="text-sm font-semibold uppercase tracking-widest text-cyan-400">
                 Guía y Propósito
               </p>
               <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
                 ¿Por qué regalar una dedicatoria digital en Tu Detalle?
               </h2>
-              <p className="mt-4 text-slate-300 max-w-2xl mx-auto">
+              <p className="mx-auto mt-4 max-w-2xl text-slate-300">
                 En la era digital, los detalles que trascienden son aquellos que
                 combinan la tecnología con la emoción sincera. Nuestra misión es
                 ayudarte a estrechar distancias y conmover corazones.
               </p>
             </div>
 
-            <div className="grid gap-10 md:grid-cols-2 text-slate-300 text-sm leading-relaxed">
-              <div className="glass-card p-8 rounded-2xl border border-white/10">
-                <h3 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
+            <div className="grid gap-10 text-sm leading-relaxed text-slate-300 md:grid-cols-2">
+              <div className="glass-card rounded-2xl border border-white/10 p-8">
+                <h3 className="mb-3 flex items-center gap-2 text-lg font-semibold text-white">
                   <Sparkles className="h-5 w-5 text-cyan-400" />
                   Innovación en cada mensaje
                 </h3>
@@ -336,8 +270,8 @@ export default async function Home() {
                 </p>
               </div>
 
-              <div className="glass-card p-8 rounded-2xl border border-white/10">
-                <h3 className="text-lg font-semibold text-white mb-3 flex items-center gap-2">
+              <div className="glass-card rounded-2xl border border-white/10 p-8">
+                <h3 className="mb-3 flex items-center gap-2 text-lg font-semibold text-white">
                   <ShieldCheck className="h-5 w-5 text-emerald-400" />
                   Privacidad y facilidad de uso
                 </h3>
@@ -386,8 +320,8 @@ export default async function Home() {
         {/* ================= PREGUNTAS FRECUENTES (FAQ - VITAL PARA ADSENSE) ================= */}
         <section className="relative border-t border-white/5 px-4 py-24 sm:px-6 lg:px-8">
           <div className="relative mx-auto max-w-4xl">
-            <div className="text-center mb-16">
-              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/10 px-4 py-2 text-sm text-cyan-200 mb-4">
+            <div className="mb-16 text-center">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/10 px-4 py-2 text-sm text-cyan-200">
                 <HelpCircle className="h-4 w-4" />
                 Resolvemos tus dudas
               </div>
@@ -401,11 +335,11 @@ export default async function Home() {
             </div>
 
             <div className="space-y-6">
-              <div className="glass-card p-6 rounded-2xl border border-white/10">
-                <h3 className="font-semibold text-white text-base">
+              <div className="glass-card rounded-2xl border border-white/10 p-6">
+                <h3 className="text-base font-semibold text-white">
                   ¿Cómo se comparte la dedicatoria con esa persona especial?
                 </h3>
-                <p className="mt-2 text-sm text-slate-300 leading-relaxed">
+                <p className="mt-2 text-sm leading-relaxed text-slate-300">
                   Una vez que personalices y guardes tu dedicatoria, el sistema
                   te proporcionará un enlace web único (URL). Puedes copiarlo y
                   enviárselo por WhatsApp, Messenger, correo electrónico o
@@ -413,11 +347,11 @@ export default async function Home() {
                 </p>
               </div>
 
-              <div className="glass-card p-6 rounded-2xl border border-white/10">
-                <h3 className="font-semibold text-white text-base">
+              <div className="glass-card rounded-2xl border border-white/10 p-6">
+                <h3 className="text-base font-semibold text-white">
                   ¿Las plantillas incluyen música y animaciones interactivas?
                 </h3>
-                <p className="mt-2 text-sm text-slate-300 leading-relaxed">
+                <p className="mt-2 text-sm leading-relaxed text-slate-300">
                   Sí, todas nuestras plantillas base vienen integradas con
                   efectos de animación fluidos, marcos estéticos y la opción de
                   configurar elementos multimedia para que la experiencia del
@@ -425,12 +359,12 @@ export default async function Home() {
                 </p>
               </div>
 
-              <div className="glass-card p-6 rounded-2xl border border-white/10">
-                <h3 className="font-semibold text-white text-base">
+              <div className="glass-card rounded-2xl border border-white/10 p-6">
+                <h3 className="text-base font-semibold text-white">
                   ¿Puedo utilizar mis propias fotografías y textos
                   personalizados?
                 </h3>
-                <p className="mt-2 text-sm text-slate-300 leading-relaxed">
+                <p className="mt-2 text-sm leading-relaxed text-slate-300">
                   ¡Por supuesto! La plataforma está diseñada para que puedas
                   redactar tus propios mensajes personalizados, cambiar títulos
                   y subir las imágenes que prefieras desde tu computadora o
@@ -438,11 +372,11 @@ export default async function Home() {
                 </p>
               </div>
 
-              <div className="glass-card p-6 rounded-2xl border border-white/10">
-                <h3 className="font-semibold text-white text-base">
+              <div className="glass-card rounded-2xl border border-white/10 p-6">
+                <h3 className="text-base font-semibold text-white">
                   ¿Cuánto tiempo permanece activo el enlace de la dedicatoria?
                 </h3>
-                <p className="mt-2 text-sm text-slate-300 leading-relaxed">
+                <p className="mt-2 text-sm leading-relaxed text-slate-300">
                   Los enlaces generados se mantienen activos en nuestros
                   servidores de manera continua para que esa persona especial
                   pueda ingresar a revivir el momento cuantas veces lo desee.
