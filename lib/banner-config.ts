@@ -1,5 +1,5 @@
 export const bannerConfig = {
-  enabled: true, // ← false = el banner desaparece para todos
+  enabled: false, // ← false = el banner desaparece para todos
   messages: [
     "Nueva plantilla de Navidad disponible",
     "NAVIDAD",
